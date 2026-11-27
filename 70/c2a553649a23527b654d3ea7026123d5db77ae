@@ -1,0 +1,35 @@
+README.md
+  s_3f96b24853566e::t_65b674580d812e 1-153
+.gitignore
+  s_3f96b24853566e::t_97218815209a37 1-6
+LICENSE
+  s_3f96b24853566e::t_4feb178f3218c4 1-21
+assets/icon.svg
+  s_3f96b24853566e::t_401cd36a04371a 1-6
+mcp.json
+  s_3f96b24853566e::t_4b88ebff48632e 1-18
+plugin.json
+  s_3f96b24853566e::t_f625696cecca91 1-23
+skills/redreplier/SKILL.md
+  s_3f96b24853566e::t_f146bb3d4cbe84 1-205
+skills/redreplier/references/keywords.md
+  s_3f96b24853566e::t_018f077cc368d6 1-35
+skills/redreplier/references/replies.md
+  s_3f96b24853566e::t_2a5ff429940443 1-38
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "70c2a553649a23527b654d3ea7026123d5db77ae",
+  "prompts": {},
+  "sessions": {
+    "s_3f96b24853566e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6333ea93-14c4-4661-870b-da2d0b4baed5",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Taras Shynkarenko <taras.shinkarenko@gmail.com>"
+    }
+  }
+}
