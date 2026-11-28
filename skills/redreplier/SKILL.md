@@ -2,7 +2,7 @@
 name: redreplier
 description: Find and triage leads from public conversations on Reddit, Hacker News, X (Twitter), Bluesky and Facebook through the RedReplier MCP tools. RedReplier matches the user's keywords and scores every mention 0-100 for relevance. Use this skill WHENEVER the user asks about new mentions or leads, wants the best conversations to reply to, asks why a mention scored high or low, wants a reply drafted for a thread, wants to approve or reject mentions, add or change the websites and keywords RedReplier watches, or set mention email alerts. Trigger it even for short asks like "any new leads?", "what are people saying about us on Reddit", "draft a reply to that HN thread", "add the keyword 'hubspot alternative'" or "stop tracking that keyword".
 metadata:
-  last-updated: 2026-11-16
+  last-updated: "2026-11-16"
 ---
 
 # RedReplier
@@ -14,7 +14,7 @@ MCP server's tools. The tool prefix depends on how the plugin was installed, for
 descriptions. This skill is the operating logic on top of them.
 
 If more than 30 days have passed since `last-updated`, tell the user this skill may be out of date
-and that `/plugin marketplace update` pulls the latest version.
+and that `hermes plugins update redreplier` pulls the latest version.
 
 ## Sign-in
 
@@ -22,11 +22,11 @@ The plugin connects to `https://mcp.redreplier.com/mcp` and signs in with OAuth.
 key to set up.
 
 - If the redreplier tools are missing, or a call returns 401 or "Authentication required", tell the
-  user to run `/mcp`, pick `redreplier` and sign in with the email they use on RedReplier. Stop and
+  user to start a new Hermes session, which opens the RedReplier sign-in page in their browser (if no page opens, they delete `~/.mcp-auth` and start a session again), and sign in with the email they use on RedReplier. Stop and
   retry the original request once they say it is done.
 - Never ask for an API key in chat. Never look for keys in environment variables, config files or
   anywhere else on the machine. If the user pastes a key anyway, tell them to revoke it at
-  RedReplier and use the `/mcp` sign-in instead.
+  RedReplier and use the OAuth sign-in instead.
 - A sign-in reaches every workspace the user belongs to, each with its own websites, keywords
   and mentions. `list_workspaces` returns them with `id`, `name`, `organization`, `role`,
   `isDefault` and `current`. Every other tool takes an optional `workspaceId`; without it the
@@ -173,11 +173,11 @@ Failed calls return text starting with `Error: API error:` followed by the serve
 `workspace_access_denied` is spelled out as a code; recognize the others by their message.
 
 - "Authentication required", "Invalid or expired API key", or the tools are missing: the sign-in is
-  missing or expired. Send the user to `/mcp` as described in Sign-in. If a fresh sign-in still gets
+  missing or expired. Have the user sign in again as described in Sign-in. If a fresh sign-in still gets
   "Invalid or expired API key", the user's role in that workspace is probably Contributor or
   Viewer, which cannot use RedReplier. Admin and Editor can; a workspace admin can change the role.
 - A message saying the member who created the key lost access to the workspace
-  (`token_issuer_lost_access`): the user needs to sign in again through `/mcp` with an account that
+  (`token_issuer_lost_access`): the user needs to sign in again (see Sign-in) with an account that
   still has access.
 - A message saying the plan does not include API access (403 `subscription_required`): stop and
   tell the user the plan must be renewed or upgraded in the RedReplier app. Do not retry.
