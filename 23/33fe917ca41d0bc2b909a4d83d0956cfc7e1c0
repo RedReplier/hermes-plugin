@@ -1,0 +1,21 @@
+plugin.json
+  s_3f96b24853566e::t_a25dc5346e41ff 4
+skills/redreplier/SKILL.md
+  s_3f96b24853566e::t_4eb6e2d6031e88 5,17,25,29,176,180
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "2333fe917ca41d0bc2b909a4d83d0956cfc7e1c0",
+  "prompts": {},
+  "sessions": {
+    "s_3f96b24853566e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6333ea93-14c4-4661-870b-da2d0b4baed5",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Taras Shynkarenko <taras.shinkarenko@gmail.com>"
+    }
+  }
+}
